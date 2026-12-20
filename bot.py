@@ -8,25 +8,36 @@ def evaluate(board):
     empty = 0
     score = 0
     smoothness = 0
+    order_score = 0
 
     for r in range(4):
         for c in range(4):
             value = board[r][c]
 
-        if value == 0:
-            empty += 1
-        else:
-            score += math.log2(value)
+            if value == 0:
+                empty += 1
+            else:
+                score += math.log2(value)
 
-            if c<3 and board[r][c + 1] != 0:
-                smoothness -= abs(math.log2(value) - math.log2(board[r][c + 1]))
-            if r < 3 and board [r + 1][c] != 0:
-                smoothness -= abs(math.log2(value)- math.log2(board[r + 1][c]))
-        highest = max(max(row)for row in board)
+                if c<3 and board[r][c + 1] != 0:
+                    smoothness -= abs(math.log2(value) - math.log2(board[r][c + 1]))
+                if r < 3 and board [r + 1][c] != 0:
+                    smoothness -= abs(math.log2(value)- math.log2(board[r + 1][c]))
+    highest = max(max(row)for row in board)
 
-        if highest in [board[0][0],board[0][3],board[3][0],board[3][3]]:
+    if highest in [board[0][0],board[0][3],board[3][0],board[3][3]]:
             score += 10
-    return empty * 100 + score + smoothness * 2
+
+    for r in range (4):
+        for c in range(3):
+            if board[r][c] >= board[r][c + 1]:
+                order_score += 1
+
+    for c in range(4):
+        for r in range(3):
+            if board[r][c] >= board[r+1][c]:
+                order_score += 1
+    return empty * 100 + score + smoothness * 2 + order_score * 5
 
 def move_board(board,direction):
     new_board = copy_board(board)     
@@ -77,7 +88,7 @@ def expectimax(board,depth,player):
                 new_board[r][c] = value
 
                 total += chance*expectimax(new_board,depth,True)
-            return total/ len(empty)
+    return total/ len(empty)
 
 def get_move(board):
     best_move = None
@@ -87,7 +98,7 @@ def get_move(board):
         new_board = move_board(board,direction)
 
         if new_board != board:
-            score= expectimax(new_board,3,False)
+            score= expectimax(new_board,2,False)
 
             if score > best_score:
                 best_score = score
