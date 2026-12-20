@@ -30,15 +30,14 @@ while running:
     screen.fill(background)
     title = title_font.render("2048 Mind",True,(100,90,80))
    
-    screen.blit(title,(135,20))
+    screen.blit(title,(135,10))
     score_font = pygame.font.SysFont("arial",24,bold = True)
-    score_text = font.render("Score:" + str(score),True,(150,110,80))
+    score_text = score_font("Score:" + str(score),True,(150,110,80))
     screen.blit(score_text,(35,65))
 
     if score > best_score:
         best_score = score
-        best_text = score_font.render("Best:" + str(best_score),True,(100,130,150))
-        screen.blit(best_text,(300,50))
+       
 
     for r in range(4):
         for c in range(4):
@@ -91,6 +90,7 @@ while running:
                     board = game.new_board() 
                     over = False 
                     ai_play = False 
+                    score = 0
             elif not ai_play: 
                 if event.key == pygame.K_LEFT:
                     score += game.move(board,"left")
@@ -104,13 +104,24 @@ while running:
     if game.game_over(board):
         over = True
     if over:
-            text = title_font.render("GAME OVER",True,(180,50,50))
-            screen.blit(text,(135,250))
-    
-            restart = font.render("Press R to Restart",True,(100,90,80))
-            
-            screen.blit(restart,(115,310))
-            
+        pygame.draw.rect(screen,(238,232,220),(25,150,450,450),border_radius=12)
+        
+        text = title_font.render("GAME OVER",True,(180,50,50))
+        text_rect=text.get_rect(center=(250,220))
+        screen.blit(text,text_rect)
+
+        final_score = font.render("FINAL SCORE:" + str(score),True,(100,90,80))
+        final_rect = final_score.get_rect(center=(250,300))
+        screen.blit(final_score,final_rect)
+
+        best = font.render("BEST SCORE:" + str(best_score),True,(100,130,150))
+        best_rect = best.get_rect(center=(250,380))
+        screen.blit(best,best_rect)
+
+        restart = font.render("Press R to Restart",True,(100,90,80))
+        restart_rect = restart.get_rect(center=(250,420))
+        screen.blit(restart,restart_rect)
+        
     pygame.display.update()
 
     
