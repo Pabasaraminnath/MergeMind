@@ -20,6 +20,7 @@ print(board)
 font = pygame.font.SysFont("arial",35,bold=True)
 title_font= pygame.font.SysFont("arial",45,bold=True)
 running =True
+over = False
 
 while running:
     screen.fill(background)
@@ -61,18 +62,32 @@ while running:
             running = False
 
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
-                game.move(board,"left")
+            if over:
+                if event.key == pygame.K_r:
+                    board = game.new_board() 
+                    over = False  
+            else: 
+                if event.key == pygame.K_LEFT:
+                    game.move(board,"left")
 
-            elif event.key==pygame.K_RIGHT:
-                game.move(board,"right")
-            elif event.key == pygame.K_UP:
-                game.move(board,"up")
-            elif event.key == pygame.K_DOWN:
-                game.move(board,"down")
-
+                elif event.key==pygame.K_RIGHT:
+                    game.move(board,"right")
+                elif event.key == pygame.K_UP:
+                    game.move(board,"up")
+                elif event.key == pygame.K_DOWN:
+                    game.move(board,"down")
+    if game.game_over(board):
+        over = True
+    if over:
+            text = title_font.render("GAME OVER",True,(180,50,50))
+            screen.blit(text,(135,250))
+    
+            restart = font.render("Press R to Restart",True,(100,90,80))
+            screen.blit(restart,(115,310))
+            
     pygame.display.update()
 
+    
 pygame.quit()
 
 
