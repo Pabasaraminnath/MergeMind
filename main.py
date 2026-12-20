@@ -22,12 +22,23 @@ font = pygame.font.SysFont("arial",35,bold=True)
 title_font= pygame.font.SysFont("arial",45,bold=True)
 running =True
 over = False
+score = 0
+best_score = 0
 ai_play = False
 
 while running:
     screen.fill(background)
     title = title_font.render("2048 Mind",True,(100,90,80))
+   
     screen.blit(title,(135,20))
+    score_font = pygame.font.SysFont("arial",24,bold = True)
+    score_text = font.render("Score:" + str(score),True,(150,110,80))
+    screen.blit(score_text,(35,65))
+
+    if score > best_score:
+        best_score = score
+        best_text = score_font.render("Best:" + str(best_score),True,(100,130,150))
+        screen.blit(best_text,(300,50))
 
     for r in range(4):
         for c in range(4):
@@ -62,7 +73,7 @@ while running:
         direction = bot.get_move(board)
 
         if direction:
-            game.move(board,direction)
+            score += game.move(board,direction)
         else:
             over = True
 
@@ -82,14 +93,14 @@ while running:
                     ai_play = False 
             elif not ai_play: 
                 if event.key == pygame.K_LEFT:
-                    game.move(board,"left")
+                    score += game.move(board,"left")
 
                 elif event.key==pygame.K_RIGHT:
-                    game.move(board,"right")
+                    score += game.move(board,"right")
                 elif event.key == pygame.K_UP:
-                    game.move(board,"up")
+                    score += game.move(board,"up")
                 elif event.key == pygame.K_DOWN:
-                    game.move(board,"down")
+                   score += game.move(board,"down")
     if game.game_over(board):
         over = True
     if over:
@@ -97,6 +108,7 @@ while running:
             screen.blit(text,(135,250))
     
             restart = font.render("Press R to Restart",True,(100,90,80))
+            
             screen.blit(restart,(115,310))
             
     pygame.display.update()

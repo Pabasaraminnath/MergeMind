@@ -24,6 +24,7 @@ def add_tile(board):
         board[r][c]= 2 if random.random() < 0.9 else 4
 
 def move_left(board):
+    score = 0
     for r in range(4):
         nums = []
 
@@ -35,7 +36,9 @@ def move_left(board):
 
         while i < len(nums):
             if i + 1 < len(nums) and nums[i] == nums[i + 1]:
-                new_row.append(nums[i] * 2)
+                value = nums[i]* 2
+                new_row.append(value)
+                score += value
                 i += 2
             else:
                 new_row.append(nums[i])
@@ -45,45 +48,49 @@ def move_left(board):
             new_row.append(0)
 
         board[r]= new_row
-    return board
+    return score
 
 def move_right(board):
     for row in board:
         row.reverse()
 
-        move_left(board)
-        for row in board:
-            row.reverse()
+    score = move_left(board)
+    for row in board:
+         row.reverse()
 
-    return board
+    return score
 
 def move_up(board):
+    score = 0
     for c in range(4):
         nums = []
 
-    for r in range(4):
-        if board[r][c] != 0:
-            nums.append(board[r][c])
+        for r in range(4):
+            if board[r][c] != 0:
+                nums.append(board[r][c])
 
-    new_col = []
-    i = 0
+        new_col = []
+        i = 0
 
-    while i <len(nums):
-        if i + 1<len(nums) and nums [i] == nums [i + 1]:
-            new_col.append(nums[i] * 2)
-            i += 2
-        else:
-            new_col.append(nums[i])
-            i += 1
-    while len(new_col)<4:
-        new_col.append(0)
+        while i <len(nums):
+            if i + 1<len(nums) and nums [i] == nums [i + 1]:
+                value = nums[i] * 2
+                new_col.append(value)
+                score += value
+                i += 2
+            else:
+                new_col.append(nums[i])
+                i += 1
+        while len(new_col)<4:
+            new_col.append(0)
 
-    for r in range (4):
-        board[r][c] = new_col[r]
+        for r in range (4):
+            board[r][c] = new_col[r]
 
-    return board
+    return score
 
 def move_down(board):
+    score = 0
     for c in range(4):
         nums=[]
 
@@ -96,7 +103,9 @@ def move_down(board):
 
         while i < len(nums):
             if i + 1< len(nums) and nums [i] == nums[i + 1]:
-                new_col.append(nums[i]*2)
+                value = nums[i]*2
+                new_col.append(value)
+                score += value
 
                 i += 2
             else:
@@ -109,25 +118,26 @@ def move_down(board):
         for r in range(4):
           board[3-r][c] = new_col[r]
 
-    return board
+    return score
 
 def move(board,direction):
-    old_board = [row[:]for row in board] 
+    old_board = [row[:]for row in board]
+    score = 0 
 
     if direction == "left":
-        move_left(board)  
+        score = move_left(board)  
     elif direction == "right":
-        move_right(board)
+       score = move_right(board)
     elif direction == "up":
-        move_up(board)
+       score = move_up(board)
     elif direction == "down":
-        move_down(board)
+       score = move_down(board)
 
     if board != old_board:
         add_tile(board)
-        return True
+        return score
 
-    return False
+    return 0
 
 def game_over(board):
     for r in range(4):
