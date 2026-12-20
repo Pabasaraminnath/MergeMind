@@ -32,7 +32,7 @@ while running:
    
     screen.blit(title,(135,10))
     score_font = pygame.font.SysFont("arial",24,bold = True)
-    score_text = score_font("Score:" + str(score),True,(150,110,80))
+    score_text = score_font.render("Score:" + str(score),True,(150,110,80))
     screen.blit(score_text,(35,65))
 
     if score > best_score:
@@ -115,7 +115,7 @@ while running:
         screen.blit(final_score,final_rect)
 
         best = font.render("BEST SCORE:" + str(best_score),True,(100,130,150))
-        best_rect = best.get_rect(center=(250,380))
+        best_rect = best.get_rect(center=(250,360))
         screen.blit(best,best_rect)
 
         restart = font.render("Press R to Restart",True,(100,90,80))
