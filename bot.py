@@ -7,6 +7,7 @@ def copy_board(board):
 def evaluate(board):
     empty = 0
     score = 0
+    smoothness = 0
 
     for r in range(4):
         for c in range(4):
@@ -16,7 +17,13 @@ def evaluate(board):
             empty += 1
         else:
             score += math.log2(value)
-    return empty * 100 + score
+
+            if c<3 and board[r][c + 1] != 0:
+                smoothness -= abs(math.log2(value) - math.log2(board[r][c + 1]))
+            if r < 3 and board [r + 1][c] != 0:
+                smoothness -= abs(math.log2(value)- math.log2(board[r + 1][c]))
+
+    return empty * 100 + score + smoothness * 2
 
 def move_board(board,direction):
     new_board = copy_board(board)     
@@ -85,10 +92,3 @@ def get_move(board):
 
     return best_move
 
-board = game.new_board()
-
-print("Current board:")
-for row in board:
-    print(row)
-
-print("AI chooses:", get_move(board))
