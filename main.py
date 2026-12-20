@@ -1,6 +1,7 @@
 
 import pygame
 import game
+import bot
 
 pygame.init()
 
@@ -21,6 +22,7 @@ font = pygame.font.SysFont("arial",35,bold=True)
 title_font= pygame.font.SysFont("arial",45,bold=True)
 running =True
 over = False
+ai_play = False
 
 while running:
     screen.fill(background)
@@ -56,17 +58,29 @@ while running:
                 text=font.render(str(value),True,(80,70,60))
                 text_rect=text.get_rect(center =(x + 50,y +50))
                 screen.blit(text,text_rect)
+    if ai_play and not over:
+        direction = bot.get_move(board)
+
+        if direction:
+            game.move(board,direction)
+        else:
+            over = True
+
+        pygame.time.delay(300)
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
         if event.type == pygame.KEYDOWN:
-            if over:
+            if event.key == pygame.K_a:
+                ai_play = not ai_play
+            elif over:
                 if event.key == pygame.K_r:
                     board = game.new_board() 
-                    over = False  
-            else: 
+                    over = False 
+                    ai_play = False 
+            elif not ai_play: 
                 if event.key == pygame.K_LEFT:
                     game.move(board,"left")
 
