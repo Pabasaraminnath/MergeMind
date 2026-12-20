@@ -22,7 +22,10 @@ def evaluate(board):
                 smoothness -= abs(math.log2(value) - math.log2(board[r][c + 1]))
             if r < 3 and board [r + 1][c] != 0:
                 smoothness -= abs(math.log2(value)- math.log2(board[r + 1][c]))
+        highest = max(max(row)for row in board)
 
+        if highest in [board[0][0],board[0][3],board[3][0],board[3][3]]:
+            score += 10
     return empty * 100 + score + smoothness * 2
 
 def move_board(board,direction):
