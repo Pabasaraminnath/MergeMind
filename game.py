@@ -21,7 +21,7 @@ def add_tile(board):
 
     if empty:
         r,c=random.choice(empty)
-        board[r][c]== 2 if random.random() < 0.9 else 4
+        board[r][c]= 2 if random.random() < 0.9 else 4
 
 def move_left(board):
     for r in range(4):
@@ -36,6 +36,9 @@ def move_left(board):
         while i < len(nums):
             if i + 1 < len(nums) and nums[i] == nums[i + 1]:
                 new_row.append(nums[i] * 2)
+                i += 2
+            else:
+                new_row.append(nums[i])
                 i += 1
 
         while len(new_row) < 4:
@@ -53,6 +56,9 @@ def move_right(board):
 
 def move_up(board):
     for c in range(4):
+        nums = []
+
+    for r in range(4):
         if board[r][c] != 0:
             nums.appened(board[r][c])
 
@@ -63,6 +69,9 @@ def move_up(board):
         if i + 1<len(nums) and nums [i] == nums [i + 1]:
             new_col.appened(nums[i] * 2)
             i += 2
+        else:
+            new_col.append(nums[i])
+            i += 1
     while len(new_col)<4:
         new_col.append(0)
 
@@ -87,16 +96,15 @@ def move_down(board):
                 new_col.append(nums[i]*2)
 
                 i += 2
-
             else:
                 new_col.append(nums[i])
                 i += 1
 
-            while len(new_col)<4:
-                new_col.append(0)
+        while len(new_col)<4:
+            new_col.append(0)
 
-            for r in range(4):
-                board[3-r][c] = new_col[r]
+        for r in range(4):
+          board[3-r][c] = new_col[r]
 
     return board
 
@@ -124,7 +132,7 @@ def game_over(board):
             if board[r][c] == 0:
                 return False
 
-            if c < 3 and board[r][c]== board[r + 1][c]:
+            if c < 3 and board[r][c]== board[r][c + 1]:
                 return False
             if r < 3 and board[r][c] == board[r + 1][c]:
                 return False

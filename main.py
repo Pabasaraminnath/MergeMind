@@ -1,13 +1,69 @@
+
+import pygame
 import game
 
-board = [
-    [2, 0, 2, 0],
-    [0, 4, 0, 4],
-    [2, 2, 2, 0],
-    [0, 0, 0, 0]
-]
+pygame.init()
 
-game.move_left(board)
+width = 500
+height = 600
+
+screen = pygame.display.set_mode((width,height))
+pygame.display.set_caption("2048 Mind")
+
+white = (255,255,255)
+background = (250,248,239)
+grid_color =(187,173,160)
+
+board = game.new_board()
+print(board)
+
+font = pygame.font.SysFont("arial",35,bold=True)
+title_font= pygame.font.SysFont("arial",45,bold=True)
+running =True
+
+while running:
+    screen.fill(background)
+    title = title_font.render("2048 Mind",True,(100,90,80))
+    screen.blit(title,(135,20))
+
+    for r in range(4):
+        for c in range(4):
+            x = 35+c * 110
+            y = 100 + r * 110
+
+            value = board[r][c]
+            color= grid_color
+
+            if value == 2:
+                color = (238,228,218)
+            elif value == 4:
+                color = (237,224,200)
+            elif value == 8:
+                color =(245,149,99)
+            elif value ==16:
+                color=(245,149,99)
+            elif value == 32:
+                color =(246,124,95)
+            elif value == 64:
+                color =(246,94,59)
+            elif value >=128:
+                color =(237,207,114)
+
+            pygame.draw.rect(screen,color,(x,y,100,100),border_radius=6)
+
+            if value != 0:
+                text=font.render(str(value),True,(80,70,60))
+                text_rect=text.get_rect(center =(x + 50,y +50))
+                screen.blit(text,text_rect)
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    pygame.display.update()
+
+pygame.quit()
+
 
 
 for row in board:
