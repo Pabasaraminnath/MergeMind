@@ -48,10 +48,13 @@ def move_left(board):
     return board
 
 def move_right(board):
-    for r in range(4):
-        board[r].reverse()
+    for row in board:
+        row.reverse()
+
         move_left(board)
-        board[r].reverse()
+        for row in board:
+            row.reverse()
+
     return board
 
 def move_up(board):
@@ -60,14 +63,14 @@ def move_up(board):
 
     for r in range(4):
         if board[r][c] != 0:
-            nums.appened(board[r][c])
+            nums.append(board[r][c])
 
     new_col = []
     i = 0
 
     while i <len(nums):
         if i + 1<len(nums) and nums [i] == nums [i + 1]:
-            new_col.appened(nums[i] * 2)
+            new_col.append(nums[i] * 2)
             i += 2
         else:
             new_col.append(nums[i])

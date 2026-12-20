@@ -60,6 +60,17 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                game.move(board,"left")
+
+            elif event.key==pygame.K_RIGHT:
+                game.move(board,"right")
+            elif event.key == pygame.K_UP:
+                game.move(board,"up")
+            elif event.key == pygame.K_DOWN:
+                game.move(board,"down")
+
     pygame.display.update()
 
 pygame.quit()
