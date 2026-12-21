@@ -24,6 +24,12 @@ running =True
 over = False
 score = 0
 best_score = 0
+try:
+    file = open("best.txt","r")
+    best_score = int(file.read())
+    file.close()
+except:
+    best_score = 0
 ai_play = False
 
 while running:
@@ -37,6 +43,12 @@ while running:
 
     if score > best_score:
         best_score = score
+
+        file = open("best.txt","w")
+        file.write(str(best_score))
+        file.close()
+
+        
        
 
     for r in range(4):
