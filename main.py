@@ -23,6 +23,7 @@ title_font= pygame.font.SysFont("arial",45,bold=True)
 running =True
 over = False
 score = 0
+moves = 0
 best_score = 0
 try:
     file = open("best.txt","r")
@@ -40,6 +41,8 @@ while running:
     score_font = pygame.font.SysFont("arial",24,bold = True)
     score_text = score_font.render("Score:" + str(score),True,(150,110,80))
     screen.blit(score_text,(35,65))
+    moves_text = score_font.render("Moves:" +str(moves),True,(150,110,80))
+    screen.blit(moves_text,(360,65))
 
     if score > best_score:
         best_score = score
@@ -84,7 +87,12 @@ while running:
         direction = bot.get_move(board)
 
         if direction:
+            old_board = [row[:]for row in board]
             score += game.move(board,direction)
+
+            if board != old_board:
+                moves += 1
+
         else:
             over = True
 
@@ -103,7 +111,9 @@ while running:
                     over = False 
                     ai_play = False 
                     score = 0
+                    moves = 0
             elif not ai_play: 
+                old_board =[row[:] for row in board]
                 if event.key == pygame.K_LEFT:
                     score += game.move(board,"left")
 
@@ -113,6 +123,9 @@ while running:
                     score += game.move(board,"up")
                 elif event.key == pygame.K_DOWN:
                    score += game.move(board,"down")
+
+                if board != old_board:
+                    moves += 1
     if game.game_over(board):
         over = True
     if over:
