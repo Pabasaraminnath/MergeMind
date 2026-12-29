@@ -107,13 +107,13 @@ async def main():
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_a:
                     ai_play = not ai_play
-                elif over:
-                    if event.key == pygame.K_r:
-                        board = game.new_board() 
-                        over = False 
-                        ai_play = False 
-                        score = 0
-                        moves = 0
+                
+                elif event.key == pygame.K_r:
+                    board = game.new_board() 
+                    over = False 
+                    ai_play = False 
+                    score = 0
+                    moves = 0
 
                 elif not over and not ai_play: 
                     old_board =[row[:] for row in board]
